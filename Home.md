@@ -26,6 +26,8 @@ func (s *Server) SendTo(ctx context.Context, in *chatMsg.Msg) (*chatMsg.Ack, err
 通过defer语句可以把操作延迟到sendTo函数结束之后再进行。这样，SendTo函数只需要返回一个Ack，表示收到消息了即可。
 [Pull]() <br>
 
-
+## CynicUServer/Client [UDP]
+这段时间做了一下压力测试 [benchmark](https://github.com/dxyinme/LukaComm/wiki/benchmark)，萌生了对Send操作进行改动的想法。<br>
+关于send操作，我们是否还是多虑了？能不能将Send操作用UDP来表示出来
 
 
