@@ -27,7 +27,7 @@ func (s *Server) SendTo(ctx context.Context, in *chatMsg.Msg) (*chatMsg.Ack, err
 [Pull]() <br>
 
 ## CynicUServer/Client [UDP]
-这段时间做了一下压力测试 [benchmark](https://github.com/dxyinme/LukaComm/wiki/benchmark)，萌生了对Send操作进行改动的想法。<br>
+这段时间做了一下压力测试 [benchmark](https://github.com/dxyinme/LukaComm/wiki/benchmark#benchmark-for-httpudpgrpc)，萌生了对Send操作进行改动的想法。<br>
 关于send操作，我们是否还是多虑了？能不能将Send操作用UDP来表示出来
 
 
