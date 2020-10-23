@@ -3,11 +3,12 @@
 ## chatMsg 
 通信序列化/反序列化使用protobuf协议进行,具体格式如下:
 ```
-from
-target
-content
-MsgType
-MsgContentType
+from   // 发信人的uid
+target // 收信人的uid
+content  // 内容
+MsgType  // 消息类型（单聊/群聊）
+MsgContentType // 消息内容类型 （图片/文字/视频）
+groupName // 群聊的群组uid
 ```
 
 ## CynicUServer/Client
