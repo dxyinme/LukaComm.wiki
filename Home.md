@@ -9,7 +9,12 @@ content  // 内容
 MsgType  // 消息类型（单聊/群聊）
 MsgContentType // 消息内容类型 （图片/文字/视频）
 groupName // 群聊的群组uid
+spread // 是否进行二次广播
 ```
+* From/Target分别表示发信用户和收信用户
+* MsgType是消息类型（群聊/单聊）
+* MsgContentType是消息内容类型（文本/图片/音频/...等待补充）
+* groupName表示群号， spread表示是否二级广播。
 
 ## CynicUServer/Client
 这是经过高并发改造的grpc高性能Server/Client,主要功能是用于进行IM系统最常见的两个操作：SendTo/Pull
