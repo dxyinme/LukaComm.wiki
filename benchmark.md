@@ -8,5 +8,8 @@
 |10000|grpc[use old connect]|197.67 ms|
 |10000|grpc[reconnect each call]|1654.67 ms|
 |10000|udp|298.33 ms|
+|10000|kcp [reconnect each call] datashards=0, parityshards=0|1766 ms|
+|10000|kcp [use old connect] datashards=0, parityshards=0|1231 ms|
+|10000|kcp [use old connect] datashards=10, parityshards=1|1255 ms|
 
 可以得出结论，在频繁重连的时候，GRPC的效率下降的很快，但是在网络环境稳定的情况下，效率很高。原本的设想是使用udp作为底层传输协议的，但是在多次实验中，udp协议经常出现返回值是nil或者连接阻塞的情况，所以放弃了udp改使用grpc作为底层通信协议
