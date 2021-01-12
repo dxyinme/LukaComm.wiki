@@ -24,22 +24,33 @@ todo
 
 #### 2.large connections in many clients
 
-
-
 **100 clients**
 
-|protocol|timeout|RAM usage(vmRSS)|
-|:----:|:----:|:----:|
-|udp|||
-|grpc|0| KB|
+|protocol|timeout|RAM usage(vmRSS)|client setup time|
+|:----:|:----:|:----:|:----:|
+|udp|0| 8896 KB | 0.1 s|
+|grpc|0| 17872 KB| 0.1 s|
 
 
 **1000 clients**
 
-|protocol|timeout|RAM usage(vmRSS)|
-|:----:|:----:|:----:|
-|udp|0|11500 KB|
-|grpc|0|99858 KB|
+|protocol|timeout|RAM usage(vmRSS)|client setup time|
+|:----:|:----:|:----:|:----:|
+|udp|0|11500 KB|0.1 s|
+|grpc|0|99858 KB|0.1 s|
+
+**max alive clients**
+
+|protocol|timeout|client setup time|max alive clients|
+|:----:|:----:|:----:|:----:|
+|udp|0|0.1 s|1656|
+|grpc|0|0.1 s|1017|
+
+grpc的达到上限的原因是连接超时,可以见得对于来说,这已经达到了grpc client的连接上限.
+
+udp达到上限的原因是系统内核资源不能够创建更多的test client,所以当前的数据暂时不是他的连接上限, 正在研究更好的方案来进行上限测试.
+
+
 
 
 ## Stability test for CynicU
