@@ -17,13 +17,30 @@
 
 可以得出结论，在频繁重连的时候，GRPC的效率下降的很快，但是在网络环境稳定的情况下，效率很高。原本的设想是使用udp作为底层传输协议的，但是在多次实验中，udp协议经常出现返回值是nil或者连接阻塞的情况，所以放弃了udp改使用grpc作为底层通信协议, kcp由于在各种参数下的表现情况都不如意,则不考虑使用
 
-## benchmark in memory for [udp/grpc]
+## benchmark in RAM usage for [udp/grpc]
 
 #### 1.large data in single client
 todo
 
 #### 2.large connections in many clients
-todo
+
+
+
+**100 clients**
+
+|protocol|timeout|RAM usage(vmRSS)|
+|:----:|:----:|:----:|
+|udp|||
+|grpc|0| KB|
+
+
+**1000 clients**
+
+|protocol|timeout|RAM usage(vmRSS)|
+|:----:|:----:|:----:|
+|udp|0|11500 KB|
+|grpc|0|99858 KB|
+
 
 ## Stability test for CynicU
 
