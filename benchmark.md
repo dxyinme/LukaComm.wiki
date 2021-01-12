@@ -17,10 +17,33 @@
 
 可以得出结论，在频繁重连的时候，GRPC的效率下降的很快，但是在网络环境稳定的情况下，效率很高。原本的设想是使用udp作为底层传输协议的，但是在多次实验中，udp协议经常出现返回值是nil或者连接阻塞的情况，所以放弃了udp改使用grpc作为底层通信协议, kcp由于在各种参数下的表现情况都不如意,则不考虑使用
 
-## benchmark in RAM usage for [udp/grpc]
+## benchmark for [udp/grpc]
 
 #### 1.large data in single client
-todo
+
+**1000 messages, 200 ms delay**
+
+|protocol|timeout rate in client|timeout rate in server|time cost|
+|:----:|:----:|:----:|:----:|
+|udp|67.2%|0%|55.62 ms|
+|grpc|0%|0%|43.22 ms|
+
+**10000 messages, 200 ms delay**
+
+|protocol|timeout rate in client|timeout rate in server|time cost|
+|:----:|:----:|:----:|:----:|
+|udp|80.20%|7.72%|582.29 ms|
+|grpc|92.56%|80.01%|389.28 ms|
+
+**10000 messages 3000 ms delay**
+
+|protocol|timeout rate in client|timeout rate in server|time cost|
+|:----:|:----:|:----:|:----:|
+|udp|79.70%|6.12%|591.33 ms|
+|grpc|0%|0%|379.28 ms|
+
+由于grpc对于延时要求比较高,所以在小段消息传输的时候我们可以使用udp,在大量消息传输的时候我们再更改时延,使用grpc
+
 
 #### 2.large connections in many clients
 
@@ -49,15 +72,3 @@ todo
 grpc的达到上限的原因是连接超时,可以见得对于来说,这已经达到了grpc client的连接上限.
 
 udp达到上限的原因是系统内核资源不能够创建更多的test client,所以当前的数据暂时不是他的连接上限, 正在研究更好的方案来进行上限测试.
-
-
-
-
-## Stability test for CynicU
-
-#### 1.UDP sender stability
-todo
-
-#### 2.grpc sender statbility
-todo
-
