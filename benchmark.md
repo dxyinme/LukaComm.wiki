@@ -64,6 +64,24 @@
 
 
 
+#### (3) each message sending-gap = 5 ms
+----
+**1000 messages, 200 ms delay**
+
+|protocol|timeout rate in client|timeout rate in server|time cost|
+|:----:|:----:|:----:|:----:|
+|udp|0%|0%|5080.89 ms|
+|grpc|0%|0%|5075.73 ms|
+
+
+**10000 messages, 200 ms delay**
+
+|protocol|timeout rate in client|timeout rate in server|time cost|
+|:----:|:----:|:----:|:----:|
+|udp|0%|0%|50.7074 s|
+|grpc|0%|0%| 50.7376 s |
+
+
 由于grpc对于延时要求比较高,所以在小段,有间隔的消息传输的时候我们可以使用udp,在大量消息传输的时候我们再更改时延,使用grpc
 
 
