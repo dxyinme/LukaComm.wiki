@@ -1,10 +1,10 @@
 
-## env 
+# env 
 8 cores, 16GB memory , AMD R5 CPU 
 
 
-## benchmark in time for [http/udp/grpc/kcp]
-##### echo func for every protocol
+# benchmark in time for [http/udp/grpc/kcp]
+#### echo func for every protocol
 |request count|protocol|time cost|
 |:----:|:----:|:----:|
 |10000|http|616.33 ms|
@@ -17,9 +17,12 @@
 
 可以得出结论，在频繁重连的时候，GRPC的效率下降的很快，但是在网络环境稳定的情况下，效率很高。原本的设想是使用udp作为底层传输协议的，但是在多次实验中，udp协议经常出现返回值是nil或者连接阻塞的情况，所以放弃了udp改使用grpc作为底层通信协议, kcp由于在各种参数下的表现情况都不如意,则不考虑使用
 
-## benchmark for [udp/grpc]
+# benchmark for [udp/grpc]
 
-#### 1.large data in single client
+### 1.large data in single client
+
+#### (1) each message sending-gap = 0 ms
+----
 
 **1000 messages, 200 ms delay**
 
@@ -42,10 +45,13 @@
 |udp|79.70%|6.12%|591.33 ms|
 |grpc|0%|0%|379.28 ms|
 
+#### (2) each message sending-gap = 10 ms
+----
+
 由于grpc对于延时要求比较高,所以在小段,有间隔的消息传输的时候我们可以使用udp,在大量消息传输的时候我们再更改时延,使用grpc
 
 
-#### 2.large connections in many clients
+### 2.large connections in many clients
 
 **100 clients**
 
