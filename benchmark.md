@@ -35,14 +35,14 @@
 |udp|80.20%|7.72%|582.29 ms|
 |grpc|92.56%|80.01%|389.28 ms|
 
-**10000 messages 3000 ms delay**
+**10000 messages, 3000 ms delay**
 
 |protocol|timeout rate in client|timeout rate in server|time cost|
 |:----:|:----:|:----:|:----:|
 |udp|79.70%|6.12%|591.33 ms|
 |grpc|0%|0%|379.28 ms|
 
-由于grpc对于延时要求比较高,所以在小段消息传输的时候我们可以使用udp,在大量消息传输的时候我们再更改时延,使用grpc
+由于grpc对于延时要求比较高,所以在小段,有间隔的消息传输的时候我们可以使用udp,在大量消息传输的时候我们再更改时延,使用grpc
 
 
 #### 2.large connections in many clients
