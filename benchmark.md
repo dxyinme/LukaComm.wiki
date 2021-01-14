@@ -2,7 +2,7 @@
 
 # env 
 8 cores, 16GB memory , AMD R5 CPU 
-
+[测试程序目录](https://github.com/dxyinme/LukaComm/tree/master/main)
 
 # benchmark in multi-protocol
 #### echo func for every protocol
@@ -87,6 +87,9 @@
 
 
 ### 2.large connections in many clients
+
+[测试脚本](https://github.com/dxyinme/LukaComm/tree/master/test_script/CynicU-test)
+
 
 **100 clients**
 
