@@ -20,7 +20,7 @@
 
 可以得出结论，在频繁重连的时候，GRPC的效率下降的很快，但是在网络环境稳定的情况下，效率很高。原本的设想是使用udp作为底层传输协议的，但是在多次实验中，udp协议经常出现返回值是nil或者连接阻塞的情况，所以放弃了udp改使用grpc作为底层通信协议, kcp由于在各种参数下的表现情况都不如意,则不考虑使用
 
-# benchmark for [udp/grpc]
+# benchmark for [udp/grpc/mutli-protocol]
 
 ### 1.large data in single client
 
@@ -33,6 +33,8 @@
 |:----:|:----:|:----:|:----:|
 |udp|67.2%|0%|55.62 ms|
 |grpc|0%|0%|43.22 ms|
+|multi-protocol|0%|0%|43.750 ms|
+
 
 **10000 messages, 200 ms delay**
 
@@ -40,6 +42,7 @@
 |:----:|:----:|:----:|:----:|
 |udp|80.20%|7.72%|582.29 ms|
 |grpc|92.56%|80.01%|389.28 ms|
+|multi-protocol|0%|0.01%|507.19 ms|
 
 **10000 messages, 3000 ms delay**
 
@@ -47,6 +50,7 @@
 |:----:|:----:|:----:|:----:|
 |udp|79.70%|6.12%|591.33 ms|
 |grpc|0%|0%|379.28 ms|
+|multi-protocol|0%|0%|501.19 ms|
 
 #### (2) each message sending-gap = 10 ms
 ----
@@ -56,7 +60,7 @@
 |:----:|:----:|:----:|:----:|
 |udp|0%|0%|10071.72 ms|
 |grpc|0%|0%|10080.83 ms|
-
+|multi-protocol|0%|0%|10078.40 ms|
 
 **10000 messages, 200 ms delay**
 
@@ -64,7 +68,7 @@
 |:----:|:----:|:----:|:----:|
 |udp|0%|0%|1 min 40.706 s|
 |grpc|0%|0%| 1 min 40.791 s|
-
+|multi-protocol|0%|0%|1 min 40.712 s|
 
 
 #### (3) each message sending-gap = 5 ms
@@ -75,6 +79,7 @@
 |:----:|:----:|:----:|:----:|
 |udp|0%|0%|5080.89 ms|
 |grpc|0%|0%|5075.73 ms|
+|multi-protocol|0%|0%|5078.49 ms|
 
 
 **10000 messages, 200 ms delay**
@@ -83,9 +88,11 @@
 |:----:|:----:|:----:|:----:|
 |udp|0%|0%|50.7074 s|
 |grpc|0%|0%| 50.7376 s |
-
+|multi-protocol|0%|0%|50.7713 s |
 
 由于grpc对于延时要求比较高,所以在小段,有间隔的消息传输的时候我们可以使用udp,在大量消息传输的时候我们再更改时延,使用grpc
+
+update：当使用新的组合信息传输方式multi-protocol的时候，无论是在何种情况下，丢包都几乎可以避免。
 
 
 ### 2.large connections in many clients
