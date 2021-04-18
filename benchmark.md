@@ -126,26 +126,3 @@ grpc的达到上限的原因是连接超时,可以见得对于来说,这已经�
 
 udp达到上限的原因是系统内核资源不能够创建更多的test client,所以当前的数据暂时不是他的连接上限, 正在研究更好的方案来进行上限测试.
 
-
-## prepare test-work for change md5 to murmur3hash
-```
-goos: linux
-goarch: amd64
-pkg: github.com/dxyinme/LukaComm/CynicU/SendMsg
-Benchmark_Murmur3hash64_256
-Benchmark_Murmur3hash64_256-8       	1000000000	         0.000009 ns/op
-Benchmark_Murmur3hash64_512
-Benchmark_Murmur3hash64_512-8       	1000000000	         0.000015 ns/op
-Benchmark_Murmur3hash64_1024
-Benchmark_Murmur3hash64_1024-8      	1000000000	         0.000022 ns/op
-Benchmark_Murmur3hash64_1048576
-Benchmark_Murmur3hash64_1048576-8   	1000000000	         0.0201 ns/op
-Benchmark_MD5Hash_256
-Benchmark_MD5Hash_256-8             	1000000000	         0.000013 ns/op
-Benchmark_MD5Hash_512
-Benchmark_MD5Hash_512-8             	1000000000	         0.000013 ns/op
-Benchmark_MD5Hash_1024
-Benchmark_MD5Hash_1024-8            	1000000000	         0.000024 ns/op
-Benchmark_MD5Hash_1048576
-Benchmark_MD5Hash_1048576-8         	1000000000	         0.0221 ns/op
-```
